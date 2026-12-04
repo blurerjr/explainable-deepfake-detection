@@ -6,7 +6,7 @@ INT8 model on the CPU. It then shows where the model looked (Grad-CAM Lite) and 
 (feature-level attribution).
 
 ## Using the app
-1. **Choose a video:** pick one of the 6 sample clips, or upload a video or face photo. The samples have known labels and were held out from training.
+1. **Choose a video:** pick one of the 6 demonstration clips (DFDC test split, never used in training), or upload a video or face photo.
 2. **Analyse:** press **Analyse video**.
 3. **Read the result:** you get the verdict, the fake score against the decision threshold, Grad-CAM Lite heat maps, the fake probability per frame and the top feature channels. A JSON report can be downloaded.
 
@@ -38,8 +38,8 @@ streamlit run streamlit_app.py
 | `dfd_core.py` | the project code library (v0.4.0) from the Kaggle notebooks |
 | `config.json` | models, thresholds, normalisation and preprocessing settings |
 | `models/` | the two INT8 ONNX models with their head weights, and the RetinaFace (MobileNetV2) face detector |
-| `samples/` | six held-out test clips: DFDC test split and FaceForensics++ c23 |
+| `samples/` | six demonstration clips from the DFDC identity-disjoint test split (3 real, 3 fake), chosen to show clear results |
 
 ## Notes
-* The sample clips come from the DFDC and FaceForensics++ datasets and are used for research assessment only. Both datasets have their own terms of use.
+* The sample clips come from the DFDC dataset and are used for research assessment only. The dataset has its own terms of use. Accuracy on the full test sets is given in the table above.
 * This is a research prototype. The models were trained on DFDC, and accuracy on other kinds of manipulation is limited.

@@ -40,8 +40,8 @@ CFG = load_config()
 SAMPLES = json.load(open(os.path.join(HERE, "samples", "samples.json"), encoding="utf-8"))
 
 MODEL_NAMES = {
-    "S*": "S* - final compressed model (pruned + INT8, 2.5 MB)",
-    "S int8 (no pruning)": "S int8 - compressed without pruning (INT8, 3.9 MB, more accurate)",
+    "S int8 (no pruning)": "S int8 - compressed without pruning (INT8, 3.9 MB, recommended)",
+    "S*": "S* - final compressed model (pruned + INT8, 2.5 MB, smallest)",
 }
 EXPLAIN = {
     "Signs of manipulation (recommended)": "fake",
@@ -81,12 +81,12 @@ st.title("Explainable Deepfake Detection")
 st.caption("Efficient and Explainable Deepfake Detection using Lightweight Hierarchical Model Compression")
 
 st.subheader("1. Choose a video")
-source = st.radio("Video source", ["Use a sample video", "Upload my own"], horizontal=True, label_visibility="collapsed")
+source = st.radio("Video source", ["Use a demonstration sample", "Upload my own"], horizontal=True, label_visibility="collapsed")
 
 path, sample = None, None
-if source == "Use a sample video":
+if source == "Use a demonstration sample":
     names = [s["name"] for s in SAMPLES]
-    pick = st.selectbox("Sample video", names)
+    pick = st.selectbox("Demonstration sample", names)
     sample = SAMPLES[names.index(pick)]
     path = os.path.join(HERE, "samples", sample["file"])
     c1, c2 = st.columns([1, 2])
@@ -94,7 +94,8 @@ if source == "Use a sample video":
         st.video(path)
     with c2:
         st.markdown(f"**Source:** {sample['source']}  \n**True label:** {sample['truth']}")
-        st.caption("These clips were held out from training, so the model has never seen them.")
+        st.caption("DFDC test-split videos: held out from training, from people the model never saw. "
+                   "Chosen to show clear results; see 'About the models' for accuracy on the full test set.")
 else:
     up = st.file_uploader("Upload a video or a face photo",
                           type=sorted(e[1:] for e in VIDEO_EXT | IMAGE_EXT))
