@@ -1,0 +1,40 @@
+{
+  "project": "Efficient and Explainable Deepfake Detection using Lightweight Hierarchical Model Compression",
+  "default_model": "S*",
+  "models": {
+    "S*": {
+      "label": "S* - pruned + INT8 student (final deployed model, thesis)",
+      "onnx": "models/S_star_int8.onnx",
+      "head": "models/S_pruned_head.npz",
+      "threshold": 0.1046241819858551,
+      "test_auc": 0.6365,
+      "ffpp_auc": 0.5406,
+      "size_mb": 2.53
+    },
+    "S int8 (no pruning)": {
+      "label": "S int8 - INT8 student without pruning (ablation, more accurate)",
+      "onnx": "models/S_int8_unpruned.onnx",
+      "head": "models/S_student_head.npz",
+      "threshold": 0.44926542043685913,
+      "test_auc": 0.7436,
+      "ffpp_auc": 0.5965,
+      "size_mb": 3.89
+    }
+  },
+  "normalisation": {
+    "mean": [0.40165, 0.30643, 0.27291],
+    "std": [0.24197, 0.21527, 0.20325],
+    "source": "NB1 stats.json (training-set channel statistics, eq. 3.1)"
+  },
+  "preprocessing": {
+    "frame_rate": 0.10,
+    "frame_cap": 32,
+    "face_margin": 0.30,
+    "face_confidence": 0.95,
+    "crop_size_1": 320,
+    "crop_size_2": 224
+  },
+  "face_detector": "models/retinaface_mnet_v2.onnx",
+  "threads": 4,
+  "thresholds_source": "NB5 Full Run B, results_main.csv (column thr, chosen on validation by macro-F1)"
+}

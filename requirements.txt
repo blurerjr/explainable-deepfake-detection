@@ -1,0 +1,6 @@
+streamlit>=1.40
+numpy>=1.24
+pandas>=2.0
+opencv-python>=4.8
+onnxruntime>=1.17
+uniface==4.3.0
