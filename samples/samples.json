@@ -1,0 +1,8 @@
+[
+  {"file": "crjvhcpwis.mp4", "name": "Sample 1 - DFDC, real person", "source": "DFDC test split (identity-disjoint)", "truth": "REAL"},
+  {"file": "aajsqyyjni.mp4", "name": "Sample 2 - DFDC, real person", "source": "DFDC test split (identity-disjoint)", "truth": "REAL"},
+  {"file": "badfzsekpa.mp4", "name": "Sample 3 - DFDC, deepfake", "source": "DFDC test split (identity-disjoint)", "truth": "FAKE"},
+  {"file": "barfpcdpxe.mp4", "name": "Sample 4 - DFDC, deepfake", "source": "DFDC test split (identity-disjoint)", "truth": "FAKE"},
+  {"file": "ffpp_original_003.mp4", "name": "Sample 5 - FaceForensics++, real video", "source": "FaceForensics++ c23, original (never used in training)", "truth": "REAL"},
+  {"file": "ffpp_Deepfakes_974_953.mp4", "name": "Sample 6 - FaceForensics++, Deepfakes method", "source": "FaceForensics++ c23, Deepfakes (never used in training)", "truth": "FAKE"}
+]
